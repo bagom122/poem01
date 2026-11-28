@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《행복한 질문》 남자 파트 STT 연습</title>
+  <style>
+    :root {
+      --bg: #f5f4f0;
+      --card: #ffffff;
+      --ink: #181a1c;
+      --muted: #646a73;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --rec: #dc2626;
+      --done: #0f766e;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 16px 80px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .progress-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .control-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    button.record-btn {
+      background: var(--rec);
+      border-color: var(--rec);
+      color: #fff;
+    }
+
+    button.done-btn {
+      background: var(--done);
+      border-color: var(--done);
+      color: #fff;
+    }
+
+    .rec-badge {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--rec);
+    }
+
+    .stage {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .card.cue {
+      background: #f8fafc;
+      border-left: 5px solid #64748b;
+    }
+
+    .card.man {
+      border-color: #bfdbfe;
+    }
+
+    .card.locked {
+      opacity: 0.55;
+      background: #fafafa;
+    }
+
+    .role-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .cue .role-tag {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .man .role-tag {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .script-text {
+      white-space: pre-line;
+      font-size: 1.03rem;
+    }
+
+    .blind-box {
+      background: repeating-linear-gradient(
+        -45deg,
+        #f1f5f9,
+        #f1f5f9 10px,
+        #e2e8f0 10px,
+        #e2e8f0 20px
+      );
+      border: 1px dashed #cbd5e1;
+      color: #475569;
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+      user-select: none;
+    }
+
+    .stt-section {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .stt-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stt-raw {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      min-height: 48px;
+      white-space: pre-wrap;
+      font-size: 0.98rem;
+      color: #111827;
+    }
+
+    .diff-box {
+      margin-top: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      white-space: pre-wrap;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .char-ok {
+      color: var(--ok-text);
+      background: var(--ok-bg);
+      border-radius: 3px;
+      padding: 0 1px;
+    }
+
+    .char-wrong {
+      color: #ffffff;
+      background: #dc2626;
+      font-weight: 800;
+      border-radius: 4px;
+      padding: 1px 3px;
+      text-decoration: underline;
+    }
+
+    .char-missing {
+      color: #dc2626;
+      background: #fee2e2;
+      border: 1px solid #ef4444;
+      font-weight: 800;
+      border-radius: 4px;
+      padding: 0 3px;
+      font-size: 0.9em;
+    }
+
+    .summary-line {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .summary-ok { color: var(--ok-text); }
+    .summary-err { color: #dc2626; }
+
+    .notice {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>《행복한 질문》 남자 파트 STT 연습</h1>
+      <div class="progress-pill" id="progressPill">0 / 0 스텝</div>
+    </header>
+
+    <div class="control-bar">
+      <div class="btn-row">
+        <button id="nextBtn" class="primary" onclick="nextStep()">다음</button>
+        <button id="recordBtn" class="record-btn" onclick="startRecording()" disabled>녹음</button>
+        <button id="doneBtn" class="done-btn" onclick="finishRecording()" disabled>녹음완료</button>
+        <span class="rec-badge" id="recStatusText"></span>
+      </div>
+      <div class="btn-row">
+        <button onclick="restartPractice()">처음부터</button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage"></div>
+
+    <div class="notice" id="browserNotice">
+      ※ 녹음 중에는 원문과 STT가 모두 숨겨집니다. [녹음완료]를 누르면 인식된 STT, 원문, 틀린 글자(빨간색)가 한 번에 나타납니다.
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_BLOCKS = [
+      {
+        role: "남",
+        text: "있잖아\n만약에\n\n아침에 일어나 보니까\n내가 시커먼 곰으로 변한 거야.\n그럼 당신은 어떻게 할 거야?"
+      },
+      {
+        role: "여",
+        text: "그야---\n깜짝 놀라겠지.\n그리고 애원하지 않을까?\n「제발 나를 잡아먹지는 말아줘.」\n그런 다음\n아침밥으로 뭘 먹고 싶은지 물어볼 것 같아.\n당연히 꿀이 좋겠지?\n\n그럼\n당신이 눈을 뜨니까\n내가 작은 벌레로 변해서\n당신 코 위에\n앉아 있는 거야.\n그러면 어떡할 건데?"
+      },
+      {
+        role: "남",
+        text: "한번 날아 봐, 그러겠지?\n아하! 여행을 떠나면 되겠다.\n비용이 반으로 줄 테니 말이야.\n\n당신을 위해\n작고 예쁜 침대도\n만들어 줄 게.\n\n그리고 살며시 입 맞추는 연습도 해야겠다.\n행여나 당신이 다치면 안 되니까.\n\n이거 내가 먹어도 돼?"
+      },
+      {
+        role: "여",
+        text: "그럼 공원을 함께 걷다가\n당신이 뒤돌아보니까\n내가 커다란 나무로 변한 거야.\n말하는 여자 나무가 된 거지."
+      },
+      {
+        role: "남",
+        text: "음--- 그렇다면\n이 집을 팔고\n그 나무 옆에\n텐트를 치고 살 거야.\n그리고 당신이 좋아하는 옷을\n가지마다 걸어줄게.\n내가 나무는 좀 타는 편이잖아."
+      },
+      {
+        role: "여",
+        text: "내가\n고양이로 변하면?"
+      },
+      {
+        role: "남",
+        text: "그 고양이는\n혀가 부드러우려나?\n까슬까슬하지만 않으면 괜찮아."
+      },
+      {
+        role: "여",
+        text: "있잖아\n내가 깔끔한 걸 좋아하고\n청소도 더 열심히 하고 그러면 좋겠어?"
+      },
+      {
+        role: "남",
+        text: "당신이 너무 깔끔하면\n내가 당신이 남긴 음식 먹는 걸\n싫어하지 않을까?\n그건 좀 곤란한데---"
+      },
+      {
+        role: "여",
+        text: "내가 갑자기\n「혼자 세계 일주 하고 올게.」라고 말하면\n어떻게 할 거야?"
+      },
+      {
+        role: "여",
+        text: "괜찮아.\n당신이 돌아왔을 때\n내가 눈물바다에 빠져 죽어 있어도\n상관없다면,"
+      },
+      {
+        role: "남",
+        text: "그러면 당신은\n내가 갑자기 아기로 변하면\n어떻게 할 건데?"
+      },
+      {
+        role: "여",
+        text: "「그럼 아기를 위해\n새 아빠가 필요하지 않을까?」"
+      },
+      {
+        role: "남",
+        text: "「뭐? 나는 엄마만 있어도\n훌륭하게 자라나는 아기거든!」"
+      },
+      {
+        role: "여",
+        text: "내가 당신한테\n살도 좀 빼고\n깔끔한 여자가 되어 달라고\n부탁하면?"
+      },
+      {
+        role: "여",
+        text: "괜찮아!\n당신은 그런 말\n안 할 거니까.\n\n\n「그 책이 그렇게 재미있어?」"
+      },
+      {
+        role: "남",
+        text: "「응, 재미있어.」"
+      },
+      {
+        role: "여",
+        text: "「나 사랑해?」"
+      },
+      {
+        role: "남",
+        text: "「사랑하지.」"
+      },
+      {
+        role: "여",
+        text: "있잖아 만약에\n어떤 신이\n소원을 모두 들어줄 테니\n나랑 헤어져서\n죽을 때까지\n절대로 만나지 말라고 하면\n어떻게 할 거야?"
+      },
+      {
+        role: "남",
+        text: "그렇게 말하는 신이 있다면\n콧방위를 꿰어줄 거야!\n\n그리고 발로 뻥 차버리겠어!"
+      },
+      {
+        role: "여",
+        text: "그럼 있잖아\n내일이\n이 세상의\n마지막 날이라면?"
+      },
+      {
+        role: "남",
+        text: "그럼\n전망 좋은 언덕에\n침대를 옮겨 놓고\n뒹굴뒹굴하면서\n하루종일 당신과\n뽀뽀할 거야."
+      },
+      {
+        role: "여",
+        text: "당신은 아무것도 두렵지 않나 봐."
+      },
+      {
+        role: "남",
+        text: "아무것도 두렵지 않아."
+      },
+      {
+        role: "사회자",
+        text: "이 연약한 두 생명의 앞날에\n너그러운 신의 축복이\n함께 하기를."
+      }
+    ];
+
+    let currentIndex = -1;
+    let isRecording = false;
+    let manualStop = false;
+    let isRevealed = false;
+    let recognition = null;
+    let committedChunks = [];
+    let latestInterim = "";
+    let lastFinalText = "";
+    let finalSpokenText = "";
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    function createRecognizer() {
+      if (!SpeechRecognition) return null;
+
+      const rec = new SpeechRecognition();
+      rec.lang = "ko-KR";
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+
+      rec.onresult = (event) => {
+        if (!isRecording) return;
+        let interim = "";
+
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const res = event.results[i];
+          const text = (res[0] && res[0].transcript ? res[0].transcript : "").trim();
+          if (!text) continue;
+
+          if (res.isFinal) {
+            if (text !== lastFinalText) {
+              committedChunks.push(text);
+              lastFinalText = text;
+            }
+          } else {
+            interim = text;
+          }
+        }
+
+        // 녹음 중에는 화면에 표시하지 않고 내부 변수에만 저장
+        latestInterim = interim;
+      };
+
+      rec.onerror = (event) => {
+        if (event.error === "no-speech" && isRecording && !manualStop) {
+          return;
+        }
+        if (event.error === "not-allowed") {
+          isRecording = false;
+          manualStop = true;
+          updateButtons();
+          alert("마이크 권한이 차단되어 있습니다. 브라우저 주소창에서 마이크 권한을 허용해 주세요.");
+        }
+      };
+
+      rec.onend = () => {
+        if (isRecording && !manualStop) {
+          setTimeout(() => {
+            if (isRecording && !manualStop) {
+              try {
+                recognition = createRecognizer();
+                recognition.start();
+              } catch (e) {
+                console.error("재시작 실패:", e);
+              }
+            }
+          }, 120);
+          return;
+        }
+
+        isRecording = false;
+        updateButtons();
+
+        if (manualStop && currentIndex >= 0 && SCRIPT_BLOCKS[currentIndex].role === "남") {
+          finalSpokenText = [...committedChunks, latestInterim].filter(Boolean).join(" ").trim();
+          latestInterim = "";
+          isRevealed = true;
+          renderStage();
+        }
+      };
+
+      return rec;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">");
+    }
+
+    function normalizeSpeechChars(str) {
+      return [...str.replace(/[\s\n\r「」.,?!~—\-]+/g, "")];
+    }
+
+    function buildCharDiffHtml(expectedText, spokenText) {
+      const expChars = normalizeSpeechChars(expectedText);
+      const actChars = normalizeSpeechChars(spokenText);
+      const maxLen = Math.max(expChars.length, actChars.length);
+
+      if (maxLen === 0) {
+        return { html: "", okCount: 0, totalExpected: 0, totalSpoken: 0 };
+      }
+
+      let html = "";
+      let okCount = 0;
+
+      for (let i = 0; i < maxLen; i++) {
+        const e = expChars[i];
+        const a = actChars[i];
+
+        if (e !== undefined && a !== undefined) {
+          if (e === a) {
+            okCount++;
+            html += `<span class="char-ok">${escapeHtml(a)}</span>`;
+          } else {
+            html += `<span class="char-wrong" title="원문: ${escapeHtml(e)}">${escapeHtml(a)}</span>`;
+          }
+        } else if (e !== undefined && a === undefined) {
+          html += `<span class="char-missing" title="빠진 글자">${escapeHtml(e)}</span>`;
+        } else {
+          html += `<span class="char-wrong" title="추가로 인식된 글자">${escapeHtml(a)}</span>`;
+        }
+      }
+
+      return { html, okCount, totalExpected: expChars.length, totalSpoken: actChars.length };
+    }
+
+    function renderStage() {
+      const stage = document.getElementById("stage");
+      stage.innerHTML = "";
+
+      if (currentIndex < 0) {
+        stage.innerHTML = `
+          <div class="card cue">
+            <span class="role-tag">준비</span>
+            <div class="script-text"><strong>[다음]</strong> 버튼을 누르면 상대방 대사가 나타납니다.</div>
+          </div>
+        `;
+      } else {
+        const block = SCRIPT_BLOCKS[currentIndex];
+        if (block.role !== "남") {
+          stage.innerHTML = `
+            <div class="card cue">
+              <span class="role-tag">상대방 (${escapeHtml(block.role)})</span>
+              <div class="script-text">${escapeHtml(block.text)}</div>
+            </div>
+            <div class="card man locked">
+              <span class="role-tag">남자 파트 (대기 중)</span>
+              <div class="script-text">상대방 대사를 확인한 뒤 <strong>[다음]</strong> 버튼을 눌러 내 차례를 여세요.</div>
+            </div>
+          `;
+        } else if (!isRevealed) {
+          const statusMsg = isRecording
+            ? "녹음 진행 중... 대사를 다 말한 뒤 상단의 <strong>[녹음완료]</strong>를 누르면 원본과 STT 결과가 공개됩니다."
+            : "외운 대사를 떠올리며 <strong>[녹음]</strong> 버튼을 누르세요. 녹음 중에는 원본과 STT가 숨겨집니다.";
+
+          stage.innerHTML = `
+            <div class="card man">
+              <span class="role-tag">남자 파트 (암기 테스트 중)</span>
+              <div class="blind-box">${statusMsg}</div>
+            </div>
+          `;
+        } else {
+          const diffResult = finalSpokenText
+            ? buildCharDiffHtml(block.text, finalSpokenText)
+            : null;
+
+          const summaryHtml = !finalSpokenText
+            ? `<div class="summary-line summary-err">음성이 인식되지 않았습니다. [녹음]을 눌러 다시 시도해 보세요.</div>`
+            : (diffResult.okCount === diffResult.totalExpected && diffResult.totalExpected === diffResult.totalSpoken)
+              ? `<div class="summary-line summary-ok">완벽 일치! (${diffResult.okCount}/${diffResult.totalExpected}자)</div>`
+              : `<div class="summary-line summary-err">일치 ${diffResult.okCount} / 원문 ${diffResult.totalExpected}자 (인식 ${diffResult.totalSpoken}자) — 빨간색 부분을 확인하세요.</div>`;
+
+          stage.innerHTML = `
+            <div class="card man">
+              <span class="role-tag">남자 파트 (결과 확인)</span>
+              <div class="stt-label">원본 대사</div>
+              <div class="script-text" style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:12px 14px;">${escapeHtml(block.text)}</div>
+              <div class="stt-section">
+                <div class="stt-label">인식된 STT 텍스트</div>
+                <div class="stt-raw">${escapeHtml(finalSpokenText || "(인식된 글자 없음)")}</div>
+                <div class="stt-label" style="margin-top:12px;">원문 대비 글자 정오표 (빨간색: 틀림·누락·추가)</div>
+                <div class="diff-box">${finalSpokenText ? diffResult.html : "인식된 결과가 없습니다."}</div>
+                ${summaryHtml}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      document.getElementById("progressPill").textContent =
+        `${Math.max(0, currentIndex + 1)} / ${SCRIPT_BLOCKS.length} 스텝`;
+      updateButtons();
+    }
+
+    function nextStep() {
+      manualStop = true;
+      isRecording = false;
+      if (recognition) {
+        try { recognition.abort(); } catch (e) {}
+      }
+      committedChunks = [];
+      latestInterim = "";
+      lastFinalText = "";
+      finalSpokenText = "";
+      isRevealed = false;
+
+      if (currentIndex < SCRIPT_BLOCKS.length - 1) {
+        currentIndex += 1;
+        renderStage();
+      } else {
+        alert("대본의 마지막 스텝입니다!");
+      }
+    }
+
+    function startRecording() {
+      if (!SpeechRecognition) {
+        alert("이 브라우저는 STT 음성인식을 지원하지 않습니다. Chrome 또는 Edge를 사용해 주세요.");
+        return;
+      }
+      if (currentIndex < 0 || SCRIPT_BLOCKS[currentIndex].role !== "남") return;
+
+      if (recognition) {
+        try { recognition.abort(); } catch (e) {}
+      }
+
+      committedChunks = [];
+      latestInterim = "";
+      lastFinalText = "";
+      finalSpokenText = "";
+      manualStop = false;
+      isRecording = true;
+      isRevealed = false;
+
+      renderStage();
+
+      recognition = createRecognizer();
+      try {
+        recognition.start();
+      } catch (e) {
+        isRecording = false;
+        updateButtons();
+        console.error(e);
+      }
+    }
+
+    function finishRecording() {
+      if (!isRecording) return;
+      manualStop = true;
+      isRecording = false;
+      updateButtons();
+
+      if (recognition) {
+        try {
+          recognition.stop();
+        } catch (e) {
+          if (currentIndex >= 0 && SCRIPT_BLOCKS[currentIndex].role === "남") {
+            finalSpokenText = [...committedChunks, latestInterim].filter(Boolean).join(" ").trim();
+            latestInterim = "";
+            isRevealed = true;
+            renderStage();
+          }
+        }
+      }
+    }
+
+    function restartPractice() {
+      manualStop = true;
+      isRecording = false;
+      if (recognition) {
+        try { recognition.abort(); } catch (e) {}
+      }
+      currentIndex = -1;
+      committedChunks = [];
+      latestInterim = "";
+      lastFinalText = "";
+      finalSpokenText = "";
+      isRevealed = false;
+      renderStage();
+    }
+
+    function updateButtons() {
+      const nextBtn = document.getElementById("nextBtn");
+      const recordBtn = document.getElementById("recordBtn");
+      const doneBtn = document.getElementById("doneBtn");
+      const recStatusText = document.getElementById("recStatusText");
+
+      nextBtn.disabled = currentIndex >= SCRIPT_BLOCKS.length - 1;
+
+      const isManTurn = currentIndex >= 0 && SCRIPT_BLOCKS[currentIndex].role === "남";
+      recordBtn.disabled = !isManTurn || isRecording;
+      doneBtn.disabled = !isManTurn || !isRecording;
+
+      if (recStatusText) {
+        recStatusText.textContent = isRecording ? "● 녹음 중 (원문·STT 숨김)" : "";
+      }
+    }
+
+    if (!SpeechRecognition) {
+      document.getElementById("browserNotice").textContent =
+        "현재 브라우저는 Web Speech API(STT)를 지원하지 않습니다. Google Chrome 또는 Microsoft Edge를 사용해 주세요.";
+    }
+
+    renderStage();
+  </script>
+</body>
+</html>
